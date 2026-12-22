@@ -1,0 +1,231 @@
+{
+  "name": "tracepilot",
+  "displayName": "TracePilot",
+  "description": "A universal debugging extension that detects, explains, and pinpoints errors across programming languages, with direct navigation to source code. Built with AI assistance.",
+  "version": "0.2.0",
+  "publisher": "sivasiddharth",
+  "license": "MIT",
+  "icon": "assets/tracepilot-logo.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sivasiddharth742/trace-pilot.git"
+  },
+  "homepage": "https://github.com/sivasiddharth742/trace-pilot#readme",
+  "bugs": {
+    "url": "https://github.com/sivasiddharth742/trace-pilot/issues"
+  },
+  "keywords": [
+    "debugging",
+    "error-detection",
+    "diagnostics",
+    "stack-trace",
+    "terminal",
+    "multi-language",
+    "tracepilot"
+  ],
+  "categories": [
+    "Debuggers",
+    "Linters",
+    "Other"
+  ],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./src/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "tracepilot-sidebar",
+          "title": "TracePilot",
+          "icon": "assets/tracepilot-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "tracepilot-sidebar": [
+        {
+          "type": "webview",
+          "id": "tracepilot.errorPanel",
+          "name": "Errors & Diagnostics"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "tracepilot.openPanel",
+        "title": "TracePilot: Focus Error Panel"
+      },
+      {
+        "command": "tracepilot.runApplication",
+        "title": "TracePilot: Run Application",
+        "icon": "$(play)"
+      },
+      {
+        "command": "tracepilot.stopApplication",
+        "title": "TracePilot: Stop Running Application",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "tracepilot.clearErrors",
+        "title": "TracePilot: Clear Errors",
+        "icon": "$(clear-all)"
+      },
+      {
+        "command": "tracepilot.goToError",
+        "title": "TracePilot: Go to Error"
+      },
+      {
+        "command": "tracepilot.viewErrorDetails",
+        "title": "TracePilot: View Full Details"
+      },
+      {
+        "command": "tracepilot.copyErrorContext",
+        "title": "TracePilot: Copy Error Context for AI"
+      },
+      {
+        "command": "tracepilot.analyzePastedError",
+        "title": "TracePilot: Analyze Error Text / Stack Trace"
+      },
+      {
+        "command": "tracepilot.toggleApiMonitor",
+        "title": "TracePilot: Toggle Backend API Monitor"
+      },
+      {
+        "command": "tracepilot.startHttpProxy",
+        "title": "TracePilot: Start HTTP Monitoring Proxy"
+      },
+      {
+        "command": "tracepilot.stopHttpProxy",
+        "title": "TracePilot: Stop HTTP Monitoring Proxy"
+      },
+      {
+        "command": "tracepilot.showIntegrationGuide",
+        "title": "TracePilot: Open Backend Integration Guide"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "tracepilot.runApplication",
+          "when": "view == tracepilot.errorPanel",
+          "group": "navigation@1"
+        },
+        {
+          "command": "tracepilot.clearErrors",
+          "when": "view == tracepilot.errorPanel",
+          "group": "navigation@2"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "TracePilot",
+      "properties": {
+        "tracepilot.enableRealTimeDiagnostics": {
+          "type": "boolean",
+          "default": true,
+          "description": "Mirror and explain real-time IDE language diagnostics in the TracePilot panel without duplicating editor underlines."
+        },
+        "tracepilot.enableTerminalMonitoring": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically monitor terminal shell executions when the IDE supports terminal shell integration APIs."
+        },
+        "tracepilot.enableEditorHighlighting": {
+          "type": "boolean",
+          "default": true,
+          "description": "Highlight detected runtime error locations and offer hover explanations."
+        },
+        "tracepilot.includeWarnings": {
+          "type": "boolean",
+          "default": true,
+          "description": "Include warnings alongside errors in the TracePilot panel."
+        },
+        "tracepilot.maxRuntimeErrors": {
+          "type": "number",
+          "default": 100,
+          "minimum": 10,
+          "maximum": 500,
+          "description": "Maximum number of runtime errors kept in the current session history."
+        },
+        "tracepilot.diagnosticDebounceMs": {
+          "type": "number",
+          "default": 250,
+          "minimum": 50,
+          "maximum": 2000,
+          "description": "Debounce delay (in milliseconds) before refreshing diagnostics after code changes."
+        },
+        "tracepilot.allowExternalNavigation": {
+          "type": "boolean",
+          "default": false,
+          "description": "Allow navigating directly to files outside the active workspace folders without asking first."
+        },
+        "tracepilot.notifyOnRuntimeError": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show a brief notification when a new runtime or API error is captured."
+        },
+        "tracepilot.enableWorkspaceWarmup": {
+          "type": "boolean",
+          "default": true,
+          "description": "Softly open a bounded set of workspace source files in the background so lazy language servers publish diagnostics on folder open."
+        },
+        "tracepilot.maxWarmupFiles": {
+          "type": "number",
+          "default": 50,
+          "minimum": 5,
+          "maximum": 200,
+          "description": "Maximum number of workspace files inspected during background diagnostic warmup."
+        },
+        "tracepilot.enableApiMonitoring": {
+          "type": "boolean",
+          "default": true,
+          "description": "Listen on localhost (127.0.0.1) for HTTP error events sent by opt-in TracePilot backend middleware."
+        },
+        "tracepilot.apiMonitorPort": {
+          "type": "number",
+          "default": 47832,
+          "minimum": 1024,
+          "maximum": 65535,
+          "description": "Localhost port for TracePilot's backend API error collector."
+        },
+        "tracepilot.apiMonitorToken": {
+          "type": "string",
+          "default": "",
+          "description": "Optional shared token required in the x-tracepilot-token header when sending backend API error events."
+        },
+        "tracepilot.enableHttpProxy": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable the optional localhost-only HTTP monitoring proxy (plain HTTP only, no TLS interception)."
+        },
+        "tracepilot.proxyPort": {
+          "type": "number",
+          "default": 47833,
+          "minimum": 1024,
+          "maximum": 65535,
+          "description": "Localhost port for the optional HTTP monitoring proxy."
+        },
+        "tracepilot.proxyTargetUrl": {
+          "type": "string",
+          "default": "",
+          "description": "Target backend HTTP URL for the optional monitoring proxy (for example: http://127.0.0.1:3000)."
+        },
+        "tracepilot.maxResponseCaptureBytes": {
+          "type": "number",
+          "default": 65536,
+          "minimum": 1024,
+          "maximum": 262144,
+          "description": "Maximum error response body bytes inspected by the optional HTTP proxy."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "package": "npx @vscode/vsce package --no-dependencies"
+  }
+}

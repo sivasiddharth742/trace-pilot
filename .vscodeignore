@@ -1,0 +1,14 @@
+.git/**
+.github/**
+.vscode/**
+.vscode-test/**
+tests/**
+**/__pycache__/**
+**/*.pyc
+node_modules/**
+*.vsix
+*.log
+.gitignore
+.vscodeignore
+.env
+.env.*
